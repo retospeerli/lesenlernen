@@ -1,532 +1,220 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <title>Kleines Einmaleins – Reihen-Trainer</title>
-  <style>
-    :root {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f3f4f6;
-    }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .app {
-      background: #ffffff;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-      padding: 2rem 2.5rem;
-      max-width: 540px;
-      width: 100%;
-      box-sizing: border-box;
-    }
-    h1 {
-      margin-top: 0;
-      text-align: center;
-      font-size: 1.6rem;
-    }
-    .subtitle {
-      text-align: center;
-      color: #4b5563;
-      margin-bottom: 1.2rem;
-      font-size: 0.95rem;
-    }
-    .center {
-      text-align: center;
-    }
-    .reihen-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.6rem;
-      margin: 1rem 0 0.5rem;
-    }
-    .reihe-btn {
-      padding: 0.7rem 0.5rem;
-      border-radius: 999px;
-      border: 2px solid #d1d5db;
-      background: #f9fafb;
-      font-size: 1.1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.15s ease, transform 0.05s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    .reihe-btn.selected {
-      background: #2563eb;
-      color: #ffffff;
-      border-color: #1d4ed8;
-      box-shadow: 0 5px 15px rgba(37,99,235,0.35);
-    }
-    .reihe-btn:active {
-      transform: translateY(1px);
-    }
-    .row-actions {
-      display: flex;
-      gap: 0.5rem;
-      margin-bottom: 0.5rem;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .row-actions button {
-      padding: 0.35rem 0.9rem;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      font-size: 0.85rem;
-      background: #e5e7eb;
-      color: #374151;
-      font-weight: 500;
-    }
-    .row-actions button:hover {
-      background: #d1d5db;
-    }
-    .selected-info {
-      font-size: 0.85rem;
-      color: #6b7280;
-      text-align: center;
-      min-height: 1.2rem;
-    }
-    .equation {
-      font-size: 2rem;
-      font-weight: 600;
-      margin: 1rem 0;
-      text-align: center;
-    }
-    .progress {
-      font-size: 0.9rem;
-      color: #6b7280;
-      margin-bottom: 0.5rem;
-      text-align: center;
-    }
-    input[type="number"] {
-      width: 100%;
-      padding: 0.7rem 0.9rem;
-      font-size: 1.2rem;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      box-sizing: border-box;
-      text-align: center;
-    }
-    input[type="number"]:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 2px rgba(37,99,235,0.2);
-    }
-    .primary-btn {
-      margin-top: 0.9rem;
-      width: 100%;
-      padding: 0.7rem 1rem;
-      font-size: 1.1rem;
-      border-radius: 999px;
-      border: none;
-      cursor: pointer;
-      background: #2563eb;
-      color: white;
-      font-weight: 600;
-      transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.2s ease;
-    }
-    .primary-btn:hover {
-      background: #1d4ed8;
-    }
-    .primary-btn:active {
-      transform: translateY(1px);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    }
-    .primary-btn:disabled {
-      background: #9ca3af;
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-    .feedback {
-      min-height: 1.4rem;
-      margin-top: 0.4rem;
-      font-weight: 500;
-      text-align: center;
-    }
-    .feedback.ok {
-      color: #15803d;
-    }
-    .feedback.error {
-      color: #b91c1c;
-    }
-    .hidden {
-      display: none;
-    }
-    .stats {
-      margin-top: 1rem;
-      font-size: 0.95rem;
-      color: #374151;
-    }
-    .tag {
-      display: inline-block;
-      border-radius: 999px;
-      padding: 0.1rem 0.6rem;
-      font-size: 0.8rem;
-      background: #eff6ff;
-      color: #1d4ed8;
-      margin-top: 0.3rem;
-    }
-  </style>
+<meta charset="UTF-8">
+<title>Lernwörter – Hör gut zu und schreibe!</title>
+<style>
+  :root {
+    font-family: "Comic Sans MS", "Segoe UI", sans-serif;
+    background: #eef2ff;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .app {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    padding: 2rem 2.5rem;
+    max-width: 620px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+  h1 {
+    margin-top: 0;
+    font-size: 1.8rem;
+  }
+  .word {
+    font-family: "Comic Sans MS", sans-serif;
+    font-size: 3.6rem;
+    letter-spacing: 0.15em;
+    margin: 1rem 0;
+  }
+  .letters {
+    margin-top: 1.4rem;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: .5rem;
+  }
+  .letter-btn {
+    padding: 0.7rem;
+    border-radius: 10px;
+    background: #e0e7ff;
+    border: 2px solid #c7d2fe;
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+  .letter-btn:hover { background:#c7d2fe; }
+  .feedback {
+    min-height: 1.4rem;
+    font-size: 1.2rem;
+    margin-top: .8rem;
+    font-weight: 600;
+  }
+  .ok { color:#15803d; }
+  .err { color:#b91c1c; }
+  #again-btn,#finish-btn {
+    margin-top: 1.2rem;
+    padding: .8rem 1rem;
+    font-size: 1.2rem;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+</style>
 </head>
 <body>
+
 <div class="app">
-  <h1>Kleines Einmaleins</h1>
-  <div class="subtitle">
-    Wähle die Reihen aus, die du üben möchtest (2–10) <br>
-    und klicke dann auf „Los!“
-  </div>
+  <h1>Hör gut zu und schreibe!</h1>
+  <p id="instruction">Hör gut zu und schreibe, was du hörst.</p>
 
-  <!-- Start-Bereich mit Reihen-Auswahl -->
-  <div id="start-screen">
-    <div class="center">
-      <p>Du kannst eine oder mehrere Reihen auswählen.</p>
-    </div>
+  <div class="word" id="word-display">_</div>
 
-    <div class="reihen-grid" id="reihen-grid">
-      <!-- Buttons 2–10 werden per JS erzeugt -->
-    </div>
+  <button id="speak-btn"
+    style="padding:0.6rem 1rem;font-size:1rem;border-radius:10px;cursor:pointer;">
+    🔊 Noch einmal hören
+  </button>
 
-    <div class="row-actions">
-      <button type="button" id="select-all-btn">Alle auswählen</button>
-      <button type="button" id="clear-all-btn">Auswahl löschen</button>
-    </div>
+  <div class="letters" id="letters"></div>
 
-    <div class="selected-info" id="selected-info"></div>
+  <div class="feedback" id="feedback"></div>
 
-    <button class="primary-btn" id="start-btn" disabled>Los!</button>
-  </div>
-
-  <!-- Quiz-Bereich -->
-  <div id="quiz-screen" class="hidden">
-    <div class="progress" id="progress-text"></div>
-    <div class="center">
-      <div class="tag" id="variant-label"></div>
-      <div class="equation" id="equation-text">_ · _ = _</div>
-    </div>
-    <input type="number" id="answer-input" placeholder="Deine Antwort" autocomplete="off">
-    <button class="primary-btn" id="submit-btn">OK</button>
-    <div class="feedback" id="feedback"></div>
-    <div class="stats">
-      Bisher richtig: <span id="stat-correct">0</span> / <span id="stat-total">30</span><br>
-      Davon beim ersten Versuch richtig: <span id="stat-firsttry">0</span><br>
-      Falsche Versuche insgesamt: <span id="stat-wrong">0</span><br>
-      Geübte Reihen: <span id="stat-rows"></span>
-    </div>
-  </div>
-
-  <!-- Ergebnis-Bereich -->
-  <div id="result-screen" class="hidden center">
-    <h2>Fertig! 🎉</h2>
-    <p id="result-summary"></p>
-    <p style="font-size:0.9rem; color:#4b5563;">
-      Du kannst dieses Fenster jetzt schließen<br>
-      und zu LearningView zurückkehren.
-    </p>
-    <button class="primary-btn" id="restart-btn">Nochmal mit Reihen-Auswahl</button>
-  </div>
+  <button id="finish-btn" class="hidden">Fertig ✔</button>
 </div>
 
 <script>
-  const TOTAL_QUESTIONS = 30;   // ← 30 statt 50
-  const MIN_FACTOR = 1;
-  const MAX_FACTOR = 10;
+/* ---------------- Wortliste ---------------- */
+const WORDS = [
+  "lama","tina","mama","papa","limo","radio","kino","sofa","tiger","mimi",
+  "luna","mila","lino","lola","sami","sara","timo","nino","nana","lena",
+  "bade","bote","mofa","rose","rabe","hase","dose","wabe","silo",
+  "falu","feli","faro","fila","fuma","fimo","fino","fano","funa","feni",
+  "tom","tim","tam","tul","tek","tok","tak","tik","tuk",
+  "lama","lami","lomu","lomo","lisa","lusa","losa","lana","lani",
+  "susi","sina","sila","samo","sona","seno","sula","selo","sala",
+  "balu","bari","bado","bena","bolo","bini","bano","buna","bala","bela",
+  "malo","mari","muna","mano","mina","mila","melo","milo","mare","mone",
+  "nala","nuno","nola","nelo","nilo","nara","namo","nemo","nono"
+];
 
-  let selectedRows = [];          // z. B. [2,3,5]
-  let currentQuestion = null;
-  let questionsSolved = 0;
-  let attemptsCurrent = 0;
-  let correctFirstTry = 0;
-  let wrongAttemptsTotal = 0;
+/* ---------------- Variablen ---------------- */
+let correctCount = 0;
+const TARGET = 20;
+let currentWord = "";
+let missingIndex = 0;
+let correctLetter = "";
 
-  // letzte Aufgabe, um Wiederholungen zu vermeiden
-  let lastRow = null;
-  let lastTaskKey = null; // "row-b-variant"
+/* ---------------- DOM ---------------- */
+const wordDisplay = document.getElementById("word-display");
+const lettersDiv = document.getElementById("letters");
+const feedback = document.getElementById("feedback");
+const speakBtn = document.getElementById("speak-btn");
+const finishBtn = document.getElementById("finish-btn");
 
-  const startScreen = document.getElementById('start-screen');
-  const quizScreen = document.getElementById('quiz-screen');
-  const resultScreen = document.getElementById('result-screen');
+/* ---------------- Sprachausgabe ---------------- */
+function speak(text) {
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "de-DE";
+  utter.rate = 0.7; // langsam
+  speechSynthesis.speak(utter);
+}
 
-  const reihenGrid = document.getElementById('reihen-grid');
-  const selectedInfo = document.getElementById('selected-info');
-  const startBtn = document.getElementById('start-btn');
-  const selectAllBtn = document.getElementById('select-all-btn');
-  const clearAllBtn = document.getElementById('clear-all-btn');
+/* Arbeitsauftrag automatisch vorlesen */
+setTimeout(() => speak("Hör gut zu und schreibe, was du hörst."), 800);
 
-  const progressText = document.getElementById('progress-text');
-  const equationText = document.getElementById('equation-text');
-  const answerInput = document.getElementById('answer-input');
-  const feedback = document.getElementById('feedback');
-  const statCorrect = document.getElementById('stat-correct');
-  const statTotal = document.getElementById('stat-total');
-  const statFirsttry = document.getElementById('stat-firsttry');
-  const statWrong = document.getElementById('stat-wrong');
-  const statRows = document.getElementById('stat-rows');
-  const variantLabel = document.getElementById('variant-label');
-  const resultSummary = document.getElementById('result-summary');
+/* ---------------- Neues Wort erzeugen ---------------- */
+function newWord() {
+  feedback.textContent = "";
+  feedback.className = "feedback";
 
-  const submitBtn = document.getElementById('submit-btn');
-  const restartBtn = document.getElementById('restart-btn');
+  currentWord = WORDS[Math.floor(Math.random()*WORDS.length)];
+  missingIndex = Math.floor(Math.random()*currentWord.length);
 
-  // Reihen-Buttons erzeugen (2–10)
-  for (let n = 2; n <= 10; n++) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = n.toString();
-    btn.className = 'reihe-btn';
-    btn.dataset.value = n.toString();
-    btn.addEventListener('click', () => toggleRow(n));
-    reihenGrid.appendChild(btn);
+  correctLetter = currentWord[missingIndex];
+
+  let display = "";
+  for (let i=0; i<currentWord.length; i++) {
+    display += (i===missingIndex ? "_" : currentWord[i]);
+  }
+  wordDisplay.textContent = display;
+
+  /* Wort vorlesen */
+  speak(currentWord);
+
+  generateLetterButtons();
+}
+
+/* ---------------- Buchstaben-Auswahl erzeugen ---------------- */
+function generateLetterButtons() {
+  lettersDiv.innerHTML = "";
+
+  const alphabet = "abcdefghijklmnopqrstuvwxyz".split("");
+
+  // echte Antwort + 5 Zufallsbuchstaben
+  let options = [correctLetter];
+  while (options.length < 6) {
+    const b = alphabet[Math.floor(Math.random()*alphabet.length)];
+    if (!options.includes(b)) options.push(b);
   }
 
-  function updateSelectedInfo() {
-    if (selectedRows.length === 0) {
-      selectedInfo.textContent = 'Keine Reihe ausgewählt.';
-      startBtn.disabled = true;
-    } else {
-      selectedInfo.textContent = 'Ausgewählte Reihen: ' + selectedRows.join(', ');
-      startBtn.disabled = false;
-    }
-  }
+  // mischen
+  options.sort(() => Math.random() - 0.5);
 
-  function toggleRow(n) {
-    const idx = selectedRows.indexOf(n);
-    const buttons = reihenGrid.querySelectorAll('.reihe-btn');
+  options.forEach(letter => {
+    const btn = document.createElement("button");
+    btn.className = "letter-btn";
+    btn.textContent = letter;
 
-    if (idx === -1) {
-      selectedRows.push(n);
-    } else {
-      selectedRows.splice(idx, 1);
-    }
+    btn.onclick = () => {
+      if (letter === correctLetter) {
+        correctCount++;
+        feedback.textContent = "Richtig! 👍";
+        feedback.classList.add("ok");
 
-    buttons.forEach(btn => {
-      const val = Number(btn.dataset.value);
-      if (selectedRows.includes(val)) {
-        btn.classList.add('selected');
+        if (correctCount >= TARGET) endGame();
+        else setTimeout(newWord, 700);
+
       } else {
-        btn.classList.remove('selected');
+        // falscher Buchstabe verschwindet
+        btn.remove();
       }
-    });
-
-    updateSelectedInfo();
-  }
-
-  selectAllBtn.addEventListener('click', () => {
-    selectedRows = [];
-    for (let n = 2; n <= 10; n++) {
-      selectedRows.push(n);
-    }
-    const buttons = reihenGrid.querySelectorAll('.reihe-btn');
-    buttons.forEach(btn => btn.classList.add('selected'));
-    updateSelectedInfo();
-  });
-
-  clearAllBtn.addEventListener('click', () => {
-    selectedRows = [];
-    const buttons = reihenGrid.querySelectorAll('.reihe-btn');
-    buttons.forEach(btn => btn.classList.remove('selected'));
-    updateSelectedInfo();
-  });
-
-  // Start-Button
-  startBtn.addEventListener('click', startTraining);
-  submitBtn.addEventListener('click', checkAnswer);
-  restartBtn.addEventListener('click', () => {
-    quizScreen.classList.add('hidden');
-    resultScreen.classList.add('hidden');
-    startScreen.classList.remove('hidden');
-  });
-
-  answerInput.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') {
-      checkAnswer();
-    }
-  });
-
-  function startTraining() {
-    if (selectedRows.length === 0) return;
-
-    questionsSolved = 0;
-    attemptsCurrent = 0;
-    correctFirstTry = 0;
-    wrongAttemptsTotal = 0;
-    lastRow = null;
-    lastTaskKey = null;
-
-    statCorrect.textContent = '0';
-    statTotal.textContent = TOTAL_QUESTIONS.toString();
-    statFirsttry.textContent = '0';
-    statWrong.textContent = '0';
-    statRows.textContent = selectedRows.join(', ');
-    feedback.textContent = '';
-    feedback.className = 'feedback';
-
-    startScreen.classList.add('hidden');
-    resultScreen.classList.add('hidden');
-    quizScreen.classList.remove('hidden');
-
-    newQuestion();
-  }
-
-  function newQuestion() {
-    attemptsCurrent = 0;
-    feedback.textContent = '';
-    feedback.className = 'feedback';
-
-    currentQuestion = generateQuestion();
-    equationText.textContent = currentQuestion.display;
-    variantLabel.textContent = currentQuestion.variantLabel;
-
-    progressText.textContent = `Aufgabe ${questionsSolved + 1} von ${TOTAL_QUESTIONS}`;
-    answerInput.value = '';
-    answerInput.focus();
-  }
-
-  function generateQuestion() {
-    const rowsCount = selectedRows.length;
-    let row, b, product, variant, display, answer, label, taskKey;
-
-    while (true) {
-      row = randomChoice(selectedRows);
-
-      // ab 3 Reihen: nicht zweimal direkt hintereinander dieselbe Reihe
-      if (rowsCount >= 3 && lastRow !== null && row === lastRow) {
-        continue;
-      }
-
-      b = randomInt(MIN_FACTOR, MAX_FACTOR);
-      product = row * b;
-
-      // Varianten:
-      // 0: x · b = product
-      // 1: row · x = product
-      // 2: row · b = ?
-      variant = randomInt(0, 2);
-
-      if (variant === 0) {
-        display = `x · ${b} = ${product}`;
-        answer = row;
-        label = `${row}er-Reihe – Faktor suchen`;
-      } else if (variant === 1) {
-        display = `${row} · x = ${product}`;
-        answer = b;
-        label = `${row}er-Reihe – Faktor suchen`;
-      } else {
-        display = `${row} · ${b} = ?`;
-        answer = product;
-        label = `${row}er-Reihe – Produkt suchen`;
-      }
-
-      taskKey = `${row}-${b}-${variant}`;
-
-      // identische Rechnung direkt hintereinander vermeiden
-      if (taskKey === lastTaskKey) {
-        continue;
-      }
-
-      // bei 1 oder 2 Reihen: Antwort darf KEINE der ausgewählten Reihen sein
-      if (rowsCount <= 2 && selectedRows.includes(answer)) {
-        continue;
-      }
-
-      break;
-    }
-
-    lastRow = row;
-    lastTaskKey = taskKey;
-
-    return {
-      row,
-      b,
-      product,
-      variant,
-      display,
-      answer,
-      variantLabel: label
     };
-  }
 
-  function checkAnswer() {
-    const value = answerInput.value.trim();
-    if (value === '') {
-      feedback.textContent = 'Bitte gib eine Zahl ein.';
-      feedback.className = 'feedback error';
-      answerInput.focus();
-      return;
-    }
+    lettersDiv.appendChild(btn);
+  });
+}
 
-    const given = Number(value);
-    if (!Number.isFinite(given)) {
-      feedback.textContent = 'Das ist keine gültige Zahl.';
-      feedback.className = 'feedback error';
-      answerInput.focus();
-      return;
-    }
+/* ---------------- Spielende ---------------- */
+function endGame() {
+  wordDisplay.textContent = "Super gemacht!";
+  lettersDiv.innerHTML = "";
+  speak("Sehr gut! Du hast alle Wörter richtig gehört und geschrieben.");
+  finishBtn.classList.remove("hidden");
 
-    attemptsCurrent++;
-
-    if (given === currentQuestion.answer) {
-      if (attemptsCurrent === 1) {
-        correctFirstTry++;
-      }
-      questionsSolved++;
-
-      statCorrect.textContent = questionsSolved.toString();
-      statFirsttry.textContent = correctFirstTry.toString();
-
-      feedback.textContent = 'Richtig! 👍';
-      feedback.className = 'feedback ok';
-
-      if (questionsSolved >= TOTAL_QUESTIONS) {
-        endTraining();
-      } else {
-        setTimeout(newQuestion, 500);
-      }
-    } else {
-      wrongAttemptsTotal++;
-      statWrong.textContent = wrongAttemptsTotal.toString();
-      feedback.textContent = 'Leider falsch. Versuch es nochmal!';
-      feedback.className = 'feedback error';
-      answerInput.select();
-      answerInput.focus();
-    }
-  }
-
-  function endTraining() {
-    quizScreen.classList.add('hidden');
-    resultScreen.classList.remove('hidden');
-
-    const quote = (correctFirstTry / TOTAL_QUESTIONS * 100).toFixed(0);
-    const rowsText = selectedRows.join(', ');
-
-    resultSummary.innerHTML =
-      `Du hast <strong>${TOTAL_QUESTIONS}</strong> Aufgaben zu den Reihen <strong>${rowsText}</strong> gelöst.<br>` +
-      `Davon waren <strong>${correctFirstTry}</strong> schon beim ersten Versuch richtig ` +
-      `(<strong>${quote}%</strong>).<br>` +
-      `Du hattest insgesamt <strong>${wrongAttemptsTotal}</strong> falsche Versuche.`;
-
-    // ---> LearningView Auto-Haken: Aufgabe erledigt
-    try {
+  finishBtn.onclick = () => {
+    try {  
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage('AppSolved', '*');
+        window.parent.postMessage("AppSolved","*");
       }
-    } catch (e) {
-      console.warn('postMessage AppSolved nicht möglich:', e);
-    }
-  }
+    } catch(e){}
+    finishBtn.textContent = "Erledigt ✔";
+    finishBtn.disabled = true;
+  };
+}
 
-  function randomInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-  }
+/* ---------------- Buttons ---------------- */
+speakBtn.onclick = () => speak(currentWord);
 
-  function randomChoice(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
+/* ---------------- Start ---------------- */
+newWord();
 
-  // Initial: Info ohne Auswahl
-  updateSelectedInfo();
 </script>
+
 </body>
 </html>
